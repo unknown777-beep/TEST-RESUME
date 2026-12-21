@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume - [Your Name]</title>
+
+  <!-- ==================== EMBEDDED CSS ==================== -->
+  <style>
+    /* CSS Variables make it easy to change colors in one place */
+    :root {
+      --bg-color: #f4f6f8;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --tag-bg: #eff6ff;
+      --tag-text: #1d4ed8;
+    }
+
+    /* Dark mode overrides */
+    body.dark-mode {
+      --bg-color: #111827;
+      --card-bg: #1f2937;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --accent: #60a5fa;
+      --border: #374151;
+      --tag-bg: #1e3a8a;
+      --tag-text: #bfdbfe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top action bar (hidden when printing) */
+    .controls {
+      max-width: 850px;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      color: #ffffff;
+    }
+
+    /* Main resume sheet */
+    .resume-container {
+      max-width: 850px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      padding: 2.5rem 3rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    /* Header section */
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-info a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .copy-email {
+      cursor: pointer;
+      border-bottom: 1px dashed var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 1.75rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Entries (Education, Projects, Experience) */
+    .entry {
+      margin-bottom: 1.25rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .entry-date {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .entry-org {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    ul.bullet-list {
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Skill tags */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 600px) {
+      .resume-container {
+        padding: 1.5rem;
+      }
+      header h1 {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* Print / PDF styling: removes buttons, shadows, and dark mode */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0;
+      }
+      .controls {
+        display: none !important;
+      }
+      .resume-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Controls -->
+  <div class="controls">
+    <button class="btn" id="themeToggle" type="button">Toggle Dark Mode</button>
+    <button class="btn btn-primary" id="printBtn" type="button">Print / Save as PDF</button>
+  </div>
+
+  <!-- Main Resume Content -->
+  <main class="resume-container">
+    <header>
+      <h1>[Your Full Name]</h1>
+      <p class="subtitle">[Your Major / Target Role — e.g., Computer Science Student]</p>
+      <div class="contact-info">
+        <span>[City, Country]</span>
+        <span class="copy-email" id="emailField" title="Click to copy email">[your.email@example.com]</span>
+        <span>[+91 98765 43210]</span>
+        <a href="https://github.com/yourusername" target="_blank" rel="noopener">github.com/yourusername</a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">linkedin.com/in/yourusername</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Motivated [Your Degree] student with a strong foundation in [Key Skill 1], [Key Skill 2], and problem-solving.
+        Passionate about building practical projects and eager to apply academic knowledge in a real-world internship or entry-level role.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">[Degree Name, e.g., B.Tech in Computer Science]</span>
+          <span class="entry-date">[2023 – 2027 (Expected)]</span>
+        </div>
+        <div class="entry-org">[University / College Name] — GPA: [8.8 / 10.0]</div>
+        <ul class="bullet-list">
+          <li><strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Web Development, Database Management Systems.</li>
+          <li><strong>Activities:</strong> Member of [Coding Club / Student Association].</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">[Project Name 1]</span>
+          <span class="entry-date">[Month Year]</span>
+        </div>
+        <div class="entry-org">Technologies: [HTML, CSS, JavaScript]</div>
+        <ul class="bullet-list">
+          <li>Built a [brief description of what the project does] to solve [specific problem].</li>
+          <li>Implemented [key feature], improving [usability / speed / accuracy] by [metric or outcome].</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">[Project Name 2]</span>
+          <span class="entry-date">[Month Year]</span>
+        </div>
+        <div class="entry-org">Technologies: [Python, SQL, etc.]</div>
+        <ul class="bullet-list">
+          <li>Designed and tested [core functionality] with a focus on clean, maintainable code.</li>
+          <li>Collaborated with a team of [number] students using Git and GitHub for version control.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">[Role Title, e.g., Web Development Intern]</span>
+          <span class="entry-date">[Month Year – Month Year]</span>
+        </div>
+        <div class="entry-org">[Company or Organization Name]</div>
+        <ul class="bullet-list">
+          <li>Assisted in developing and maintaining responsive web pages for [project/client].</li>
+          <li>Debugged UI issues and improved page load performance.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Problem Solving</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== EMBEDDED JAVASCRIPT ==================== -->
+  <script>
+    // 1. Dark Mode Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      themeToggle.textContent = isDark ? "Toggle Light Mode" : "Toggle Dark Mode";
+    });
+
+    // 2. Print / Save as PDF
+    const printBtn = document.getElementById("printBtn");
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    // 3. Click-to-Copy Email
+    const emailField = document.getElementById("emailField");
+    emailField.addEventListener("click", () => {
+      const originalText = emailField.textContent;
+      navigator.clipboard.writeText(originalText).then(() => {
+        emailField.textContent = "Copied!";
+        setTimeout(() => {
+          emailField.textContent = originalText;
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
